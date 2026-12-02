@@ -267,6 +267,9 @@ class RemotePlayService : Service() {
                 } else {
                     if (p?.token != pribehLokalni) {
                         pribehLokalni = p?.token
+                        p?.text?.let { CeskyDabing.rekni(this@RemotePlayService, it) }
+
+
                         TelefonTitulky.nastav(p?.text ?: "", p?.let { it.doMs - ted } ?: 0, p?.let { pribeh.barvy(it.token) })
                     }
                     pribehStav = if (pribehChyba.isNotEmpty()) pribehChyba else "Příběh: čtecí fronta ${pribeh.pocet}$dohanel"
@@ -2875,6 +2878,9 @@ class RemotePlayService : Service() {
 
     private fun ukaz(text: String, doba: Long = 6000, box: FloatArray? = null, radku: Int = 1, barvyJmen: IntArray? = null) {
         if (chcePribeh() && (Propojeni.Vysilac.cilIp == null || pribehZacal)) return
+        CeskyDabing.rekni(this@RemotePlayService, text)
+
+
         if (telefon) { TelefonTitulky.nastav(text, doba, barvyJmen); return }
         val i = Intent(this, OverlayService::class.java)
             .setAction(OverlayService.ACTION_SET_TEXT)
