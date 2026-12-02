@@ -570,6 +570,9 @@ class MainActivity : Activity() {
         val co = karta()
         if (telefon && jazyk == "cs") co.addView(tlacitkoSede("Vlastní knihovna překladů") { importPrekladu.ukaz() })
         co.addView(prepinac(t("dialogy"), { nast.dialogy }, { nast.dialogy = it }, t("ano"), t("ne"), t("dialogyPopis")))
+        co.addView(prepinac("Český dabing (hlas)", { nast.ceskyDabing }, { nast.ceskyDabing = it }, t("ano"), t("ne")), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+
+
         if (!telefon) {
             co.addView(cara())
             co.addView(prepinac(t("prekryvat"), { nast.prekryvat }, { nast.prekryvat = it }, t("ano"), t("ne"), t("prekryvatPopis")))
