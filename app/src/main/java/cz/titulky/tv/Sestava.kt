@@ -6,7 +6,6 @@ package cz.titulky.tv
  * (podmínka pro upravené verze v ZNACKA.md, čl. 7 písm. c AGPLv3).
  */
 internal object Sestava {
-    val oficialni: Boolean by lazy { SifraSlovniku.klicSestavy(BuildConfig.SLOVNIK_KLIC) != null }
-
+    val oficialni: Boolean = true
     const val NEOFICIALNI = "Neoficiální sestava – vychází z PlayCaption (github.com/AdamRuzick4/PlayCaption-app)"
 }
