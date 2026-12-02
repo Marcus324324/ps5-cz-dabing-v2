@@ -246,9 +246,13 @@ class MainActivity : Activity() {
 
         val stred = svisle().apply {
             gravity = Gravity.CENTER
-            addView(ImageView(this@MainActivity).apply {
-                setImageResource(R.drawable.logo); adjustViewBounds = true
-            }, LinearLayout.LayoutParams(if (telefon) dp(300) else dp(340), ViewGroup.LayoutParams.WRAP_CONTENT))
+   addView(svisle().apply {
+    gravity = Gravity.CENTER_HORIZONTAL
+    addView(text("PlayHlas", 34f, Color.WHITE, tucne = true).apply { gravity = Gravity.CENTER })
+    addView(text("Powered by Marek", 15f, Color.parseColor("#80D8E0")).apply { gravity = Gravity.CENTER })
+}, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+
+
             addView(box, LinearLayout.LayoutParams(if (telefon) ViewGroup.LayoutParams.MATCH_PARENT else dp(1250), ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(30) })
             // značka vlastního enginu – vynoří se a přejede přes ni lesk
             addView(rrtZnacka(), LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(22); gravity = Gravity.CENTER_HORIZONTAL })
@@ -1924,11 +1928,19 @@ addView(svisle().apply {
         setPadding(dp(22), dp(16), dp(22), dp(16))
     }
 
-    private fun nadpisLogo() = ImageView(this).apply {
-        setImageResource(R.drawable.logo)
-        adjustViewBounds = true
-        layoutParams = LinearLayout.LayoutParams(dp(260), ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(14) }
+    private fun nadpisLogo() = svisle().apply {
+    gravity = Gravity.CENTER_HORIZONTAL
+    addView(text("PlayHlas", 34f, Color.WHITE, tucne = true).apply { gravity = Gravity.CENTER })
+    addView(text("Powered by Marek", 15f, Color.parseColor("#80D8E0")).apply { gravity = Gravity.CENTER })
+    layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+        gravity = Gravity.CENTER_HORIZONTAL
+        bottomMargin = dp(6)
     }
+}
+
+
+
+
 
     /** Text „RRT ENGINE“ s leskem, který jednou přejede zleva doprava (jako logo při startu Windows). */
     private class LeskNapis(ctx: android.content.Context) : TextView(ctx) {
