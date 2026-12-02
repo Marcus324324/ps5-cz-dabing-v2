@@ -2,7 +2,7 @@ package cz.titulky.tv
 
 import android.content.Context
 
-/** Nastavení PlayCaption (jazyk, co překládat, jak zobrazovat). */
+/** Nastavení PlayCaption (jazyk, co překládat, jak zobrazovat, český dabing). */
 class Nastaveni(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("gamelingo", Context.MODE_PRIVATE)
 
@@ -54,4 +54,14 @@ class Nastaveni(context: Context) {
     var napovedy: Boolean
         get() = prefs.getBoolean("napovedy", false)
         set(v) = prefs.edit().putBoolean("napovedy", v).apply()
+
+    /** Hlasitý český dabing nad přeloženými titulky. */
+    var ceskyDabing: Boolean
+        get() = prefs.getBoolean("ceskyDabing", false)
+        set(v) = prefs.edit().putBoolean("ceskyDabing", v).apply()
+
+    /** Hlas dabingu: false = mužský (hlubší), true = ženský (vyšší). */
+    var dabingZenskyHlas: Boolean
+        get() = prefs.getBoolean("dabingZenskyHlas", false)
+        set(v) = prefs.edit().putBoolean("dabingZenskyHlas", v).apply()
 }
