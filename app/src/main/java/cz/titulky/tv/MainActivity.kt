@@ -246,11 +246,9 @@ class MainActivity : Activity() {
 
         val stred = svisle().apply {
             gravity = Gravity.CENTER
-   addView(svisle().apply {
-    gravity = Gravity.CENTER_HORIZONTAL
-    addView(text("PlayHlas", 34f, Color.WHITE, tucne = true).apply { gravity = Gravity.CENTER })
-    addView(text("Powered by Marek", 15f, Color.parseColor("#80D8E0")).apply { gravity = Gravity.CENTER })
-}, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+addView(vytvorLogo(36f, naStred = true), LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+
+
 
 
             addView(box, LinearLayout.LayoutParams(if (telefon) ViewGroup.LayoutParams.MATCH_PARENT else dp(1250), ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(30) })
@@ -385,10 +383,7 @@ class MainActivity : Activity() {
             isClickable = true
             background = vyber(Color.TRANSPARENT, radius = 18f)
             setPadding(dp(8), dp(6), dp(8), dp(6))
-addView(svisle().apply {
-    addView(text("PlayHlas", 26f, Color.WHITE, tucne = true))
-    addView(text("Powered by Marek", 13f, Color.parseColor("#80D8E0")))
-}, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+addView(vytvorLogo(26f, naStred = false), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
 
             setOnClickListener { Zaznam.ukaz(this@MainActivity) }
@@ -1928,15 +1923,39 @@ addView(svisle().apply {
         setPadding(dp(22), dp(16), dp(22), dp(16))
     }
 
-    private fun nadpisLogo() = svisle().apply {
-    gravity = Gravity.CENTER_HORIZONTAL
-    addView(text("PlayHlas", 34f, Color.WHITE, tucne = true).apply { gravity = Gravity.CENTER })
-    addView(text("Powered by Marek", 15f, Color.parseColor("#80D8E0")).apply { gravity = Gravity.CENTER })
+    private fun vytvorLogo(velikost: Float = 34f, naStred: Boolean = true) = svisle().apply {
+    gravity = if (naStred) Gravity.CENTER_HORIZONTAL else Gravity.START
+    val radek = LinearLayout(this@MainActivity).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = if (naStred) Gravity.CENTER else Gravity.START
+    }
+    val font = Typeface.create("sans-serif-black", Typeface.BOLD_ITALIC)
+    radek.addView(text("Play", velikost, Color.parseColor("#38BDF8"), tucne = true).apply {
+        typeface = font
+        letterSpacing = 0.03f
+        setShadowLayer(16f, 0f, 0f, Color.parseColor("#0284C7"))
+    })
+    radek.addView(text("Hlas", velikost, Color.WHITE, tucne = true).apply {
+        typeface = font
+        letterSpacing = 0.03f
+        setShadowLayer(16f, 0f, 0f, Color.parseColor("#6366F1"))
+    })
+    addView(radek)
+    addView(text("POWERED BY MAREK", velikost * 0.38f, Color.parseColor("#FBBF24"), tucne = true).apply {
+        gravity = if (naStred) Gravity.CENTER else Gravity.START
+        letterSpacing = 0.16f
+        setShadowLayer(8f, 0f, 0f, Color.parseColor("#B45309"))
+    })
+}
+
+private fun nadpisLogo() = vytvorLogo(36f, naStred = true).apply {
     layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
         gravity = Gravity.CENTER_HORIZONTAL
-        bottomMargin = dp(6)
+        bottomMargin = dp(8)
     }
 }
+
+
 
 
 
