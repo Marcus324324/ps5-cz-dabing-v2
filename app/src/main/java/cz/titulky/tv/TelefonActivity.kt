@@ -1374,12 +1374,43 @@ class TelefonActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(14), dp(10), dp(14), dp(4))
-            addView(ImageView(this@TelefonActivity).apply {
-                setImageResource(R.drawable.logo)
-                adjustViewBounds = true
-                // podržet logo → záznam (pro hledání chyb)
+            addView(LinearLayout(this@TelefonActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.START
+                val radek = LinearLayout(this@TelefonActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.START
+                }
+                val font = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.BOLD_ITALIC)
+                radek.addView(android.widget.TextView(this@TelefonActivity).apply {
+                    text = "Play"
+                    textSize = 24f
+                    setTextColor(android.graphics.Color.parseColor("#38BDF8"))
+                    typeface = font
+                    letterSpacing = 0.03f
+                    setShadowLayer(16f, 0f, 0f, android.graphics.Color.parseColor("#0284C7"))
+                })
+                radek.addView(android.widget.TextView(this@TelefonActivity).apply {
+                    text = "Hlas"
+                    textSize = 24f
+                    setTextColor(android.graphics.Color.WHITE)
+                    typeface = font
+                    letterSpacing = 0.03f
+                    setShadowLayer(16f, 0f, 0f, android.graphics.Color.parseColor("#6366F1"))
+                })
+                addView(radek)
+                addView(android.widget.TextView(this@TelefonActivity).apply {
+                    text = "POWERED BY MAREK"
+                    textSize = 9.5f
+                    setTextColor(android.graphics.Color.parseColor("#FBBF24"))
+                    setTypeface(null, android.graphics.Typeface.BOLD)
+                    letterSpacing = 0.16f
+                    setShadowLayer(8f, 0f, 0f, android.graphics.Color.parseColor("#B45309"))
+                })
                 setOnLongClickListener { Zaznam.ukaz(this@TelefonActivity); true }
-            }, LinearLayout.LayoutParams(dp(84), ViewGroup.LayoutParams.WRAP_CONTENT))
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+
+
             // mezera – tlačítka doprava
             addView(View(this@TelefonActivity), LinearLayout.LayoutParams(0, 1, 1f))
             addView(tvTlacitko, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { rightMargin = dp(10) })
