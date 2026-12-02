@@ -169,6 +169,8 @@ class RemotePlayService : Service() {
         pribehPristiPokus = 0
         Propojeni.Vysilac.pribehRidi = false
         if (vycistitTelefon) {
+            CeskyDabing.rekni(this, preklad)
+
             TelefonTitulky.nastav("", 0)
             ui.removeCallbacks(schovatCesky)
         }
@@ -196,6 +198,8 @@ class RemotePlayService : Service() {
             pribehZacal = false
             if (zmena || !aktivni) {
                 platnostPrekladu.zrus()
+                CeskyDabing.rekni(this, preklad)
+
                 TelefonTitulky.nastav("", 0)
                 ui.removeCallbacks(schovatCesky)
             }
@@ -252,6 +256,8 @@ class RemotePlayService : Service() {
                         pribehZacal = true
                         Propojeni.Vysilac.pribehRidi = true
                         platnostPrekladu.zrus()
+                        CeskyDabing.rekni(this, preklad)
+
                         TelefonTitulky.nastav("", 0)
                         ui.removeCallbacks(schovatCesky)
                     }
