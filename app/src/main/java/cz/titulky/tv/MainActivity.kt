@@ -129,26 +129,36 @@ class MainActivity : Activity() {
     }
 
     // ------------------------------------------------------------------ úvod
-
     private fun ukazUvod() {
         obrazovka = "uvod"
-        val bar = View(this).apply { setBackgroundColor(CERVENA) }
+        val bar = View(this).apply { setBackgroundColor(Color.parseColor("#0070D1")) }
         val drazka = FrameLayout(this).apply {
-            background = zaobleni(Color.parseColor("#26262E"), 999f)
+            background = zaobleni(Color.parseColor("#1C2C52"), 999f)
             addView(bar, FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        val nadpis = TextView(this).apply {
+            text = "Powered by Marek"
+            textSize = if (telefon) 46f else 62f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            letterSpacing = 0.05f
+        }
+        val podnadpis = TextView(this).apply {
+            text = "Český hlasový dabing a titulky pro PS5"
+            textSize = if (telefon) 15f else 19f
+            setTextColor(Color.parseColor("#A8B8D8"))
+            gravity = Gravity.CENTER
         }
         val koren = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(Color.BLACK)
-            addView(ImageView(this@MainActivity).apply {
-                setImageResource(R.drawable.logo)
-                adjustViewBounds = true
-            }, LinearLayout.LayoutParams(if (telefon) dp(380) else dp(520), ViewGroup.LayoutParams.WRAP_CONTENT))
+            setBackgroundResource(R.drawable.bg_ps5_theme)
+            addView(nadpis)
+            addView(podnadpis, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
             addView(drazka, LinearLayout.LayoutParams(dp(340), dp(10)).apply { topMargin = dp(36) })
         }
         setContentView(koren)
-        // animace načítání ~1,6 s
         val start = System.currentTimeMillis()
         val krok = object : Runnable {
             override fun run() {
@@ -157,13 +167,13 @@ class MainActivity : Activity() {
                 bar.layoutParams = bar.layoutParams.apply { width = (drazka.width * podil).toInt() }
                 bar.requestLayout()
                 if (podil < 1f) ui.postDelayed(this, 30)
-                // poprvé: nejdřív výběr jazyka, uvítání až potom (ve zvoleném jazyce)
                 else if (nast.jazyk == null) ukazJazyk()
                 else if (maUkazatBetu()) ukazBetu() else pokracuj()
             }
         }
         ui.post(krok)
     }
+
 
     private fun pokracuj() { if (nast.jazyk == null) ukazJazyk() else ukazHlavni() }
 
