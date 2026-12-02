@@ -381,10 +381,12 @@ class MainActivity : Activity() {
             isClickable = true
             background = vyber(Color.TRANSPARENT, radius = 18f)
             setPadding(dp(8), dp(6), dp(8), dp(6))
-            addView(ImageView(this@MainActivity).apply {
-                setImageResource(R.drawable.logo)
-                adjustViewBounds = true
-            }, FrameLayout.LayoutParams(dp(if (telefon) 230 else 140), ViewGroup.LayoutParams.WRAP_CONTENT))
+addView(svisle().apply {
+    addView(text("PlayHlas", 26f, Color.WHITE, tucne = true))
+    addView(text("Powered by Marek", 13f, Color.parseColor("#80D8E0")))
+}, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+
+
             setOnClickListener { Zaznam.ukaz(this@MainActivity) }
             setOnLongClickListener { Zaznam.ukaz(this@MainActivity, sVyvojem = true); true }
         }
