@@ -2035,6 +2035,7 @@ private fun nadpisLogo() = vytvorLogo(36f, naStred = true).apply {
         gravity = Gravity.CENTER
         background = vyber(CERVENA, radius = 999f)
         setPadding(dp(28), dp(14), dp(28), dp(14))
+        setTextColor(CERNA)
     }
 
     private fun tlacitkoZelene(s: String, akce: () -> Unit) = tlacitko(s, 20f, akce).apply {
