@@ -48,19 +48,18 @@ class MainActivity : Activity() {
     private fun t(klic: String) = Texty.t(jazyk, klic)
 
     // barvy
-    private val CERNA = Color.parseColor("#0B0B0E")
-    private val KARTA = Color.parseColor("#1A1A21")
-    private val CERVENA = Color.parseColor("#E5091A")
-    private val ZELENA = Color.parseColor("#14A23C")
-    private val SEDA = Color.parseColor("#3A3A44")
-    private val TEXT2 = Color.parseColor("#A8A8B3")
-
+    private val CERNA = Color.parseColor("#070B14")
+    private val KARTA = Color.parseColor("#0F172A")
+    private val CERVENA = Color.parseColor("#00E5FF")
+    private val ZELENA = Color.parseColor("#10B981")
+    private val SEDA = Color.parseColor("#1E293B")
+    private val TEXT2 = Color.parseColor("#94A3B8")
     companion object {
         /** QR Platba na příspěvky (bez částky – každý si zvolí sám). Prázdné = karta se neukáže. */
         /** Stažení aplikace do telefonu / tabletu (QR kód v okně „Přidat Android zařízení“). */
         // prázdné = QR kód se neukáže (doplnit odkaz ke stažení, např. Google Disk)
         const val STAHNOUT_URL = ""
-        const val PODPORA_QR = "SPD*1.0*ACC:CZ0506000000000207980632*CC:CZK*MSG:Powered by Marek podpora"
+        const val PODPORA_QR = ""
         /** Odkaz na Facebook skupinu Powered by Marek – testování. Prázdné = QR v uvítání se neukáže. */
         const val SKUPINA_URL = ""
         const val DOBA_BETA_MS = 9000L
