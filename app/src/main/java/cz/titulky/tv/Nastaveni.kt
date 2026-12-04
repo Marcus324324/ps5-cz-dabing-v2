@@ -57,7 +57,7 @@ class Nastaveni(context: Context) {
 
     /** Hlasitý český dabing nad přeloženými titulky. */
     var ceskyDabing: Boolean
-        get() = prefs.getBoolean("ceskyDabing", false)
+        get() = prefs.getBoolean("ceskyDabing", true)
         set(v) = prefs.edit().putBoolean("ceskyDabing", v).apply()
 
     /** Hlas dabingu: false = mužský (hlubší), true = ženský (vyšší). */
