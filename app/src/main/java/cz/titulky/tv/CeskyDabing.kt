@@ -36,11 +36,21 @@ object CeskyDabing {
         val cisty = prelozenyText.trim()
         if (cisty.isBlank()) return
 
-        // stejný titulek nečíst znovu během 4 sekund
+        // Stejný titulek nečíst znovu během 4 sekund
         val ted = System.currentTimeMillis()
         if (cisty == posledniPrecteny && ted - posledniKdy < 4000L) return
+
+        // Pokud se titulek jen prodloužil o další větu/řádek, přečteme jen novou část
+        val novyUsek = if (posledniPrecteny.isNotEmpty() && cisty.startsWith(posledniPrecteny)) {
+            cisty.removePrefix(posledniPrecteny).trim()
+        } else {
+            cisty
+        }
+
         posledniPrecteny = cisty
         posledniKdy = ted
+
+        if (novyUsek.isBlank()) return
 
         if (tts == null) {
             inicializuj(context)
@@ -49,7 +59,7 @@ object CeskyDabing {
         if (!pripraveno) return
 
         // Zjistit rod podle jména mluvčího (např. "Lucia: ..."), jinak použít nastavení M/Ž
-        val radky = cisty.split('\n').filter { it.isNotBlank() }
+        val radky = novyUsek.split('\n').filter { it.isNotBlank() }
         val prvniRadek = radky.firstOrNull() ?: return
         val dvojtecka = prvniRadek.indexOf(": ")
         val jmeno = if (dvojtecka in 1..28) prvniRadek.substring(0, dvojtecka).trim() else null
@@ -62,22 +72,27 @@ object CeskyDabing {
         }
 
         // Odstranit jména postav před dvojtečkou, aby dabing nečetl "Lucia dvojtečka..."
-        val textKeCteni = radky.joinToString(". ") { r ->
+        val textKCteni = radky.joinToString(". ") { r ->
             val idx = r.indexOf(": ")
             if (idx in 1..28) r.substring(idx + 2).trim() else r.trim()
         }
 
-        // Ladění hlasu M / Ž (výška tónu a tempo)
+        if (textKCteni.isBlank()) return
+
+        // Ladění hlasu M / Ž (výška tónu a mírně svižnější tempo pro frontu)
         tts?.setPitch(if (zensky) 1.22f else 0.88f)
-        tts?.setSpeechRate(1.06f)
+        tts?.setSpeechRate(1.14f)
 
         val params = Bundle().apply {
             putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
         }
-        tts?.speak(textKeCteni, TextToSpeech.QUEUE_FLUSH, params, "dabing_$ted")
+        // QUEUE_ADD zařadí novou větu za aktuálně čtenou a nepřeruší ji
+        tts?.speak(textKCteni, TextToSpeech.QUEUE_ADD, params, "dabing_$ted")
     }
 
     fun zastav() {
+        posledniPrecteny = ""
         runCatching { tts?.stop() }
     }
 }
+
