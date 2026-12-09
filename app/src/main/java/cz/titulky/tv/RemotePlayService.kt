@@ -1528,7 +1528,7 @@ class RemotePlayService : Service() {
     private var ukazanoKdy = 0L
     private var ukazanaDelka = 0
     private val schovatCesky = Runnable { ukaz("", 0) }
-
+private var dabovanyText = ""
     private fun ukazCesky(cesky: String, box: FloatArray?, radku: Int, barvyJmen: IntArray) {
         // otevřený telefon ve hře: čtečka titulků by četla jeho bubliny → titulky neukazovat
         // (jen když byl telefon vidět opravdu před chvílí – zaseknutý stav „telefon ukázán“ by titulky schoval natrvalo)
@@ -1545,7 +1545,14 @@ class RemotePlayService : Service() {
         ui.removeCallbacks(schovatCesky)
         if (ukazanoKdy == 0L || System.currentTimeMillis() - ukazanoKdy > 400) ukazanoKdy = System.currentTimeMillis()
         ukazanaDelka = cesky.length
+        if (cesky.isNotBlank() && cesky != dabovanyText) {
+            dabovanyText = cesky
+            CeskyDabing.rekni(this@RemotePlayService, cesky)
+        }
         ukaz(cesky, 15000, box, radku, barvyJmen)
+    }
+
+
     }
 
     /**
