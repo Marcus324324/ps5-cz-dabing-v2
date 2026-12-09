@@ -1553,7 +1553,7 @@ private var dabovanyText = ""
     }
 
 
-    }
+    
 
     /**
      * Anglický titulek zmizel → český schovat, ale až si ho stihneš přečíst
